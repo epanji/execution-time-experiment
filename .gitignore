@@ -1,3 +1,6 @@
 fib-kawa
 *.class
 *.jar
+fib-jigloo
+fib-cigloo
+*.o
