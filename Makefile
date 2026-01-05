@@ -3,17 +3,17 @@ TM=/usr/bin/time -p
 .PHONY : profile all
 
 profile : all
-	# ---------------------------------------------------------------------------- 
-	$(TM) ./fib-kawa 7777
-	# ---------------------------------------------------------------------------- 
-	$(TM) ./fib-jigloo 7777
-	# ---------------------------------------------------------------------------- 
-	$(TM) ./fib-cigloo 7777
-	# ---------------------------------------------------------------------------- 
-	$(TM) ./fib-gauche 7777
-	# ---------------------------------------------------------------------------- 
-	$(TM) ./fib-cyclone 7777
-	
+	# ----------------------------------------------------------------------------
+	$(TM) ./fib-kawa 77777
+	# ----------------------------------------------------------------------------
+	$(TM) ./fib-jigloo 77777
+	# ----------------------------------------------------------------------------
+	$(TM) ./fib-cigloo 77777
+	# ----------------------------------------------------------------------------
+	$(TM) ./fib-gauche 77777
+	# ----------------------------------------------------------------------------
+	$(TM) ./fib-cyclone 77777
+
 all : kawa jigloo cigloo gauche cyclone
 
 .PHONY : help
@@ -47,7 +47,7 @@ Fib-kawa.class : Fib-kawa.scm
 .PHONY : jigloo
 
 jigloo: fib-jigloo
-	
+
 fib-jigloo : fib-bigloo.scm
 	bigloo -jvm -o fib-jigloo fib-bigloo.scm
 
@@ -61,10 +61,10 @@ fib-cigloo : fib-bigloo.scm
 .PHONY : gauche
 
 gauche : fib-gauche
-	
+
 fib-gauche : fib-gauche.scm
 	gosh tools/build-standalone -D GAUCHE_STATIC_EXCLUDE_GDBM -D GAUCHE_STATIC_EXCLUDE_MBED fib-gauche.scm
-	
+
 .PHONY : cyclone
 
 cyclone : fib-cyclone
@@ -80,4 +80,3 @@ clean :
 	rm -f fib-cigloo fib-bigloo.o
 	rm -f fib-gauche fib-gauche.o
 	rm -f fib-cyclone fib-cyclone.c fib-cyclone.o
-
