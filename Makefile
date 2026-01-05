@@ -11,8 +11,10 @@ profile : all
 	$(TM) ./fib-cigloo 7777
 	# ---------------------------------------------------------------------------- 
 	$(TM) ./fib-gauche 7777
+	# ---------------------------------------------------------------------------- 
+	$(TM) ./fib-cyclone 7777
 	
-all : kawa jigloo cigloo gauche
+all : kawa jigloo cigloo gauche cyclone
 
 .PHONY : help
 
@@ -22,6 +24,7 @@ help:
 	@echo "  make jigloo";
 	@echo "  make cigloo";
 	@echo "  make gauche";
+	@echo "  make cyclone";
 	@echo "  make all";
 	@echo "  make clean";
 
@@ -61,6 +64,13 @@ gauche : fib-gauche
 	
 fib-gauche : fib-gauche.scm
 	gosh tools/build-standalone -D GAUCHE_STATIC_EXCLUDE_GDBM -D GAUCHE_STATIC_EXCLUDE_MBED fib-gauche.scm
+	
+.PHONY : cyclone
+
+cyclone : fib-cyclone
+
+fib-cyclone : fib-cyclone.scm
+	cyclone fib-cyclone.scm
 
 .PHONY : clean
 
@@ -69,4 +79,5 @@ clean :
 	rm -f fib-jigloo BgL_fibzd2bigloozd2.class
 	rm -f fib-cigloo fib-bigloo.o
 	rm -f fib-gauche fib-gauche.o
+	rm -f fib-cyclone fib-cyclone.c fib-cyclone.o
 

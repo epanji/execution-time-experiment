@@ -5,3 +5,5 @@ fib-jigloo
 fib-cigloo
 *.o
 fib-gauche
+fib-cyclone
+fib-cyclone.c
