@@ -4,3 +4,4 @@ fib-kawa
 fib-jigloo
 fib-cigloo
 *.o
+fib-gauche

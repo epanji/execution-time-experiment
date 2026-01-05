@@ -9,8 +9,10 @@ profile : all
 	$(TM) ./fib-jigloo 7777
 	# ---------------------------------------------------------------------------- 
 	$(TM) ./fib-cigloo 7777
+	# ---------------------------------------------------------------------------- 
+	$(TM) ./fib-gauche 7777
 	
-all : kawa jigloo cigloo
+all : kawa jigloo cigloo gauche
 
 .PHONY : help
 
@@ -19,6 +21,7 @@ help:
 	@echo "  make kawa";
 	@echo "  make jigloo";
 	@echo "  make cigloo";
+	@echo "  make gauche";
 	@echo "  make all";
 	@echo "  make clean";
 
@@ -52,10 +55,18 @@ cigloo : fib-cigloo
 fib-cigloo : fib-bigloo.scm
 	bigloo -o fib-cigloo fib-bigloo.scm
 
+.PHONY : gauche
+
+gauche : fib-gauche
+	
+fib-gauche : fib-gauche.scm
+	gosh tools/build-standalone -D GAUCHE_STATIC_EXCLUDE_GDBM -D GAUCHE_STATIC_EXCLUDE_MBED fib-gauche.scm
+
 .PHONY : clean
 
 clean :
 	rm -f fib-kawa fib-kawa.jar Fib-kawa.class
 	rm -f fib-jigloo BgL_fibzd2bigloozd2.class
 	rm -f fib-cigloo fib-bigloo.o
+	rm -f fib-gauche fib-gauche.o
 
